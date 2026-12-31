@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الامتحانات</title><style>
+body{margin:0;padding:20px;font-family:sans-serif;background:#0f172a;color:#e2e8f0}
+a{color:#22d3ee;text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;border-bottom:1px solid #334155;padding-bottom:10px}
+h1{color:#22d3ee;font-size:1.4em;margin:0}
+.box{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:right;background:#334155;color:#e2e8f0;border:1px solid #475569;border-radius:10px;padding:12px;margin:8px 0;cursor:pointer;font-size:1em}
+.opt:hover{border-color:#22d3ee}
+.opt.correct{background:#14532d;border-color:#22c55e}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444}
+.btn{background:#22d3ee;color:#0f172a;border:none;border-radius:8px;padding:10px 18px;font-weight:bold;cursor:pointer;margin-top:10px}
+.badge{background:#0f172a;border:1px solid #22d3ee;color:#22d3ee;padding:4px 10px;border-radius:20px;font-size:.8em}
+</style></head><body>
+<div class="top"><h1>📝 الامتحانات</h1><a href="index.html">⬅ الرئيسية</a></div>
+<div id="app"></div>
+<script>
+const questions=[
+{q:"أين تحدث عملية التركيب الضوئي؟",options:["الميتوكوندريا","البلاستيدات الخضراء","الريبوسومات","النواة"],answer:1},
+{q:"كم عدد جزيئات ATP الناتجة عن التحلل السكري؟",options:["2","4","18","36"],answer:0},
+{q:"القاعدة التي تقابل الأدينين A في DNA هي:",options:["جوانين G","سيتوزين C","ثايمين T","يوراسيل U"],answer:2},
+{q:"أي عضية تعتبر بيت الطاقة في الخلية؟",options:["الجسم الحبيبي","الفجوة","الميتوكوندريا","الشبكة الإندوبلازمية"],answer:2},
+{q:"السكر الموجود في RNA هو:",options:["ديؤكسي ريبوز","ريبوز","لاكتوز","جلوكوز"],answer:1}
+];
+let score=0,idx=0;
+function start(){
+if(idx>=questions.length){
+const pct=Math.round(score/questions.length*100);
+const res=JSON.parse(localStorage.getItem("bio_scores")||"[]");
+res.push({title:"امتحان الخلية والتنفس",score:score,total:questions.length,pct:pct,date:new Date().toLocaleDateString("ar-EG")});
+localStorage.setItem("bio_scores",JSON.stringify(res));
+document.getElementById("app").innerHTML='<div class="box"><h2>النتيجة: '+score+' / '+questions.length+' ('+pct+'%)</h2><p style="margin:15px 0">'+(pct>=60?'🎉 ممتاز!':'📚 حاول تراجع الدروس تاني')+'</p><button class="btn" onclick="idx=0;score=0;start()">🔄 إعادة الامتحان</button></div>';
+return;
+}
+const item=questions[idx];
+let h='<div class="box"><span class="badge">سؤال '+(idx+1)+' من '+questions.length+'</span><h3 style="margin:12px 0">'+item.q+'</h3>';
+item.options.forEach((o,i)=>{h+='<button class="opt" onclick="pick(this,'+i+','+item.answer+')">'+o+'</button>';});
+h+='</div>';
+document.getElementById("app").innerHTML=h;
+}
+function pick(el,i,ans){
+document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+if(i===ans){el.classList.add("correct");score++;}
+else{el.classList.add("wrong");document.querySelectorAll(".opt")[ans].classList.add("correct");}
+setTimeout(()=>{idx++;start();},900);
+}
+start();
+</script><style>@keyframes spin3d{0%{transform:perspective(400px) rotateY(0deg)}100%{transform:perspective(400px) rotateY(360deg)}}footer img{animation:spin3d 4s linear infinite}</style><footer style="margin-top:40px;padding:20px 10px;border-top:1px solid #334155;text-align:center;color:#94a3b8;font-size:.85em"><canvas id="dnaLogo" width="92" height="92" style="display:block;margin:0 auto 6px"></canvas><div style="font-weight:bold;color:#22d3ee;font-size:1.15em;letter-spacing:1px">ZΞƳΛD. 🇸🇦</div><div style="margin-top:4px">منصة الأحياء التعليمية</div><div style="margin-top:4px;font-size:.8em;opacity:.7">© 2027 — جميع الحقوق محفوظة</div></footer><style>@keyframes spinemoji{0%{transform:perspective(700px) rotateY(0deg) rotateX(12deg)}50%{transform:perspective(700px) rotateY(180deg) rotateX(12deg)}100%{transform:perspective(700px) rotateY(360deg) rotateX(12deg)}}footer img{animation:spinemoji 3s linear infinite !important;width:76px !important;height:76px !important;filter:drop-shadow(0 0 10px rgba(34,211,238,0.45))}</style><style>@keyframes spinReal{0%{transform:perspective(800px) rotateY(0deg) rotateX(15deg)}50%{transform:perspective(800px) rotateY(180deg) rotateX(15deg) scale(1.06)}100%{transform:perspective(800px) rotateY(360deg) rotateX(15deg)}}footer img{animation:spinReal 3s linear infinite!important;width:80px!important;height:80px!important;filter:drop-shadow(0 10px 8px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(34,211,238,.4))!important}</style><script src="dna-logo.js?v=3"></script></body></html>
